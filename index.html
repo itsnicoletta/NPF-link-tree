@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NPF | Progressive House DJ</title>
+  <meta name="description" content="Explore progressive house sets, releases, and booking information from NPF, progressive house DJ and producer.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="NPF | Progressive House DJ">
+  <meta property="og:description" content="Progressive house sets, releases, and booking information from NPF.">
+  <meta property="og:image" content="https://itsnicoletta.github.io/NPF-link-tree/assets/latest-set.jpg">
+  <meta name="theme-color" content="#0b0a12">
+  <script>
+    const links = [
+      { id: 'featured', label: 'Sri Lanka Rooftop · 79 min', href: 'https://youtu.be/Isvz_jsHUT0' },
+      { id: 'youtube', label: 'YouTube', href: 'https://www.youtube.com/@npfdj' },
+      { id: 'soundcloud', label: 'SoundCloud', href: 'https://soundcloud.com/npfdj' },
+      {
+        id: 'release',
+        label: 'Unreleased Sneak Peek',
+        href: 'https://on.soundcloud.com/hmqAxhIxtXqVbZ6LCb',
+        embed: 'https://w.soundcloud.com/player/?url=https%3A%2F%2Fapi.soundcloud.com%2Ftracks%2F2443384569&secret_token=s-veGXFltE1MR',
+      },
+      { id: 'instagram', label: 'Instagram @djnpf', href: 'https://www.instagram.com/djnpf' },
+      { id: 'booking', label: 'Email for booking', email: ['klyk.studio', 'gmail.com'] },
+    ];
+  </script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="icon-youtube" viewBox="0 0 24 24">
+      <path d="M21 8a2.5 2.5 0 0 0-2-2c-2-.4-12-.4-14 0a2.5 2.5 0 0 0-2 2c-.4 2-.4 6 0 8a2.5 2.5 0 0 0 2 2c2 .4 12 .4 14 0a2.5 2.5 0 0 0 2-2c.4-2 .4-6 0-8Z"/>
+      <path d="m10 9 5 3-5 3Z"/>
+    </symbol>
+    <symbol id="icon-soundcloud" viewBox="0 0 24 24">
+      <path d="M2 13v2m3-4v6m3-8v8m3-10v10h8a3 3 0 1 0-1.2-5.7A5 5 0 0 0 11 7Z"/>
+    </symbol>
+    <symbol id="icon-instagram" viewBox="0 0 24 24">
+      <rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/>
+      <path d="M17.5 6.5h.01"/>
+    </symbol>
+    <symbol id="icon-booking" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>
+    </symbol>
+  </svg>
+
+  <main class="hud">
+    <div class="corners" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <header>
+      <p class="eyebrow">NPF // LINKS</p>
+      <div class="identity">
+        <div class="avatar" aria-hidden="true">
+          NPF
+          <img src="assets/avatar.jpg" alt="" width="64" height="64" onerror="this.hidden = true">
+        </div>
+        <div>
+          <h1><img class="wordmark" src="assets/npf-wordmark.png" alt="NPF" width="362" height="168"></h1>
+          <p class="subtitle">Progressive House DJ</p>
+        </div>
+        <span class="dial" aria-hidden="true"></span>
+      </div>
+      <p class="signal"><span>[SIGNAL]</span> PROGRESSIVE HOUSE</p>
+    </header>
+
+    <section aria-labelledby="latest-set">
+      <h2 class="eyebrow" id="latest-set">LATEST SET</h2>
+      <div class="featured">
+        <a class="featured-caption" id="featured">
+          <strong id="featured-title"></strong>
+          <span class="arrow">Watch on YouTube <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+    </section>
+
+    <nav id="socials" aria-label="Music and social links"></nav>
+
+    <section aria-labelledby="release-heading">
+      <h2 class="eyebrow" id="release-heading"></h2>
+      <iframe id="release-player" title="Unreleased Sneak Peek on SoundCloud" height="166" loading="lazy" allow="encrypted-media"></iframe>
+      <a class="release-link" id="release-link">Open on SoundCloud <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <section aria-labelledby="booking-heading">
+      <h2 class="eyebrow" id="booking-heading">BOOKING &amp; CONTACT</h2>
+      <div id="booking"></div>
+      <form id="booking-form" method="post" hidden>
+        <input type="hidden" name="_subject" value="Booking request – NPF">
+        <label>Your email <input type="email" name="email" autocomplete="email" required></label>
+        <label>Booking details <textarea name="message" rows="4" required></textarea></label>
+        <button class="button" type="submit">Send booking request</button>
+      </form>
+    </section>
+    <noscript><p>Enable JavaScript to view NPF’s links.</p></noscript>
+    <footer>© 2026 NPF</footer>
+  </main>
+
+  <template id="link-template">
+    <a class="button">
+      <svg class="icon" aria-hidden="true"><use></use></svg>
+      <span class="label"></span>
+      <span class="arrow" aria-hidden="true">↗</span>
+    </a>
+  </template>
+  <script>
+    for (const { id, label, href, embed, email, formAction } of links) {
+      if (id === 'booking' && formAction) {
+        const form = document.getElementById('booking-form');
+        form.action = formAction;
+        form.hidden = false;
+        continue;
+      }
+
+      if (id === 'release') {
+        document.getElementById('release-heading').textContent = label;
+        document.getElementById('release-link').href = href;
+        if (embed) {
+          const player = new URL(embed);
+          player.searchParams.set('color', '#b8acf2');
+          player.searchParams.set('auto_play', 'false');
+          player.searchParams.set('show_comments', 'false');
+          document.getElementById('release-player').src = player.href;
+        }
+        continue;
+      }
+
+      const isFeatured = id === 'featured';
+      const link = isFeatured
+        ? document.getElementById('featured')
+        : document.getElementById('link-template').content.firstElementChild.cloneNode(true);
+
+      if (isFeatured) {
+        document.getElementById('featured-title').textContent = label;
+      } else {
+        link.querySelector('.label').textContent = label;
+        link.querySelector('use').setAttribute('href', '#icon-' + id);
+        document.getElementById(id === 'booking' ? 'booking' : 'socials').append(link);
+      }
+
+      if (email) {
+        link.href = 'mailto:' + email.join('@') + '?subject=' + encodeURIComponent('Booking request – NPF');
+      } else if (href) {
+        link.href = href;
+      } else {
+        link.setAttribute('aria-disabled', 'true');
+      }
+    }
+  </script>
+</body>
+</html>
