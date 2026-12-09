@@ -202,13 +202,14 @@
     }
     for (const a of document.querySelectorAll('a.button, a.featured')) {
       const run = () => a.querySelectorAll('.label, .featured-action, .main, .dur').forEach(scramble);
-      a.addEventListener('pointerenter', run);
-      a.addEventListener('focus', run);
+      a.addEventListener('pointerenter', e => e.pointerType === 'mouse' && run()); // touch taps stay still
+      a.addEventListener('focus', () => a.matches(':focus-visible') && run());
     }
 
     // light follows the pointer over the dark half
     const stage = document.querySelector('.photo');
-    addEventListener('pointermove', ({ clientX: x, clientY: y }) => {
+    addEventListener('pointermove', ({ clientX: x, clientY: y, pointerType }) => {
+      if (pointerType !== 'mouse') return;
       const r = stage.getBoundingClientRect();
       stage.style.setProperty('--x', x - r.left + 'px');
       stage.style.setProperty('--y', y - r.top + 'px');
